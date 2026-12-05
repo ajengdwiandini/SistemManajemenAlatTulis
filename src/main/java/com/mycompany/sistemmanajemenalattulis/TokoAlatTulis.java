@@ -39,6 +39,10 @@ public class TokoAlatTulis {
     public Anggota cariAnggota(String id) {
         return dataAnggota.get(id);
     }
+    
+    public ArrayList<Anggota> getDaftarAnggota() {
+        return new ArrayList<>(dataAnggota.values());
+    }
 
     public AlatTulis cariAlatTulis(String kode)
             throws AlatTulisTidakDitemukanException {
