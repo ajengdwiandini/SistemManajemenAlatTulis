@@ -4,12 +4,16 @@ package com.mycompany.sistemmanajemenalattulis;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.Parent;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import java.io.IOException;
 
 public class DashboardView {
 
@@ -21,45 +25,75 @@ public class DashboardView {
         sambutan.setStyle("-fx-font-size: 16px; -fx-text-fill: #777777;");
 
         Button dataBarang = new Button("Data Alat Tulis");
+        Button tambahBarang = new Button("Tambah Alat Tulis");
         Button transaksi = new Button("Transaksi Peminjaman");
         Button anggota = new Button("Data Anggota");
         Button riwayat = new Button("Riwayat Transaksi");
         Button keluar = new Button("Logout");
 
-        Button[] tombol = {dataBarang, transaksi, anggota, riwayat};
+        Button[] tombol = {
+            dataBarang, tambahBarang, transaksi, anggota, riwayat
+        };
 
         for (Button button : tombol) {
             button.setPrefSize(220, 65);
             button.setStyle("-fx-background-color: #E8A6C5; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 10;");
+
             button.setOnMouseEntered(event ->
-                    button.setStyle("-fx-background-color: #C8759D; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 10;"));
+                button.setStyle("-fx-background-color: #C8759D; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 10;"));
+
             button.setOnMouseExited(event ->
-                    button.setStyle("-fx-background-color: #E8A6C5; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 10;"));
+                button.setStyle("-fx-background-color: #E8A6C5; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 10;"));
         }
 
         dataBarang.setOnAction(event ->
-                new DataAlatTulisView().tampilkan(stage));
+            new DataAlatTulisView().tampilkan(stage));
+
+        tambahBarang.setOnAction(event -> {
+            try {
+                FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/fxml/FormAlatTulis.fxml")
+                );
+
+                Parent root = loader.load();
+
+                stage.setScene(new Scene(root));
+                stage.setTitle("Form Input Alat Tulis");
+                stage.show();
+
+            } catch (IOException | RuntimeException e) {
+                e.printStackTrace();
+
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setTitle("Kesalahan");
+                alert.setHeaderText("Form tidak dapat dibuka");
+                alert.setContentText("Periksa lokasi file FormAlatTulis.fxml.");
+                alert.showAndWait();
+            }
+        });
 
         anggota.setOnAction(event ->
-                new DataAnggotaView().tampilkan(stage));
+            new DataAnggotaView().tampilkan(stage));
 
         transaksi.setOnAction(event ->
-                new TransaksiView().tampilkan(stage));
+            new TransaksiView().tampilkan(stage));
 
         riwayat.setOnAction(event ->
-                new RiwayatTransaksiView().tampilkan(stage));
+            new RiwayatTransaksiView().tampilkan(stage));
 
         keluar.setOnAction(event ->
-                new LoginView().tampilkan(stage));
+            new LoginView().tampilkan(stage));
 
         GridPane menu = new GridPane();
         menu.setAlignment(Pos.CENTER);
         menu.setHgap(20);
         menu.setVgap(20);
+
         menu.add(dataBarang, 0, 0);
-        menu.add(anggota, 1, 0);
-        menu.add(transaksi, 0, 1);
-        menu.add(riwayat, 1, 1);
+        menu.add(tambahBarang, 1, 0);
+        menu.add(anggota, 0, 1);
+        menu.add(transaksi, 1, 1);
+        menu.add(riwayat, 0, 2);
 
         VBox bagianAtas = new VBox(10, judul, sambutan);
         bagianAtas.setAlignment(Pos.CENTER);
@@ -78,7 +112,7 @@ public class DashboardView {
         layout.setBottom(bagianBawah);
         layout.setStyle("-fx-background-color: #FFF0F6;");
 
-        Scene scene = new Scene(layout, 800, 600);
+        Scene scene = new Scene(layout, 800, 650);
 
         stage.setTitle("Dashboard - Sistem Manajemen Alat Tulis");
         stage.setScene(scene);

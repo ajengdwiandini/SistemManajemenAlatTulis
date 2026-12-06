@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/26"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.mycompany.sistemmanajemenalattulis.FormAlatTulisController"
+      spacing="12" alignment="CENTER"
+      style="-fx-background-color: #fff0f6;"
+      prefWidth="600" prefHeight="650">
+
+    <padding>
+        <Insets top="25" right="35" bottom="25" left="35"/>
+    </padding>
+
+    <Label text="FORM INPUT ALAT TULIS"
+           style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #c2185b;"/>
+
+    <GridPane hgap="12" vgap="12">
+        <columnConstraints>
+            <ColumnConstraints minWidth="130"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Kode Alat" GridPane.rowIndex="0"/>
+        <TextField fx:id="kodeField" promptText="Masukkan kode alat"
+                   GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Nama Alat" GridPane.rowIndex="1"/>
+        <TextField fx:id="namaField" promptText="Masukkan nama alat"
+                   GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Harga" GridPane.rowIndex="2"/>
+        <TextField fx:id="hargaField" promptText="Masukkan harga"
+                   GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Kategori" GridPane.rowIndex="3"/>
+        <ComboBox fx:id="kategoriCombo" promptText="Pilih kategori"
+                  maxWidth="Infinity"
+                  GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <Label text="Tanggal Masuk" GridPane.rowIndex="4"/>
+        <DatePicker fx:id="tanggalPicker" maxWidth="Infinity"
+                    GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+        <Label text="Deskripsi" GridPane.rowIndex="5"/>
+        <TextArea fx:id="deskripsiArea" promptText="Masukkan deskripsi alat"
+                  prefRowCount="3" wrapText="true"
+                  GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+        <Label text="Ketersediaan" GridPane.rowIndex="6"/>
+        <CheckBox fx:id="tersediaCheck" text="Barang tersedia"
+                  GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+    </GridPane>
+
+    <Label fx:id="statusLabel" wrapText="true"
+           style="-fx-text-fill: #c2185b;"/>
+
+    <HBox spacing="12" alignment="CENTER">
+        <Button text="Simpan" onAction="#simpanData"
+                style="-fx-background-color: #e879a5; -fx-text-fill: white;"/>
+        <Button text="Bersihkan" onAction="#bersihkanForm"
+                style="-fx-background-color: #f3a6c3; -fx-text-fill: white;"/>
+        <Button text="Cari dengan Dialog" onAction="#cariDenganDialog"
+                style="-fx-background-color: #c2185b; -fx-text-fill: white;"/>
+        <Button text="Kembali" onAction="#kembaliDashboard"
+                style="-fx-background-color: #AD5682; -fx-text-fill: white;"/>
+    </HBox>
+
+</VBox>

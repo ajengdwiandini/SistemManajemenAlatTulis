@@ -1,6 +1,8 @@
+
 package com.mycompany.sistemmanajemenalattulis;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 
 public abstract class AlatTulis implements Serializable {
 
@@ -9,6 +11,9 @@ public abstract class AlatTulis implements Serializable {
     private String kode;
     private String nama;
     private double harga;
+    private String deskripsi;
+    private LocalDate tanggalMasuk;
+    private boolean tersedia = true;
 
     public AlatTulis(String kode, String nama, double harga) {
         this.kode = kode;
@@ -26,6 +31,30 @@ public abstract class AlatTulis implements Serializable {
 
     public double getHarga() {
         return harga;
+    }
+
+    public String getDeskripsi() {
+        return deskripsi;
+    }
+
+    public void setDeskripsi(String deskripsi) {
+        this.deskripsi = deskripsi;
+    }
+
+    public LocalDate getTanggalMasuk() {
+        return tanggalMasuk;
+    }
+
+    public void setTanggalMasuk(LocalDate tanggalMasuk) {
+        this.tanggalMasuk = tanggalMasuk;
+    }
+
+    public boolean isTersedia() {
+        return tersedia;
+    }
+
+    public void setTersedia(boolean tersedia) {
+        this.tersedia = tersedia;
     }
 
     public abstract void tampilkanInfo();
