@@ -1,50 +1,53 @@
 
 package com.mycompany.sistemmanajemenalattulis;
 
+import com.mycompany.sistemmanajemenalattulis.model.*;
+import java.io.IOException;
 import java.util.Scanner;
 import java.util.InputMismatchException;
 
 public class SistemManajemenAlatTulis {
 
     private static final Scanner input = new Scanner(System.in);
-
     private static final TokoAlatTulis toko = new TokoAlatTulis();
-
     private static final TransaksiPeminjaman transaksi =
-        new TransaksiPeminjaman();
+            new TransaksiPeminjaman();
 
     public static void main(String[] args) {
 
-        boolean dataTersedia = toko.muatDataDariFile();
+        try {
+            boolean dataTersedia = toko.muatDataDariFile();
 
-        if (!dataTersedia) {
-            toko.tambahAlatTulis(
-                new AlatTulisSekolah("S001", "Pensil", 3000, "SD")
-            );
+            if (!dataTersedia) {
+                isiDataAwal();
+                toko.simpanDataKeFile();
+            }
 
-            toko.tambahAlatTulis(
-                new AlatTulisSekolah("S002", "Buku Tulis", 5000, "SMP")
-            );
+            jalankanMenu();
 
-            toko.tambahAlatTulis(
-                new AlatTulisKantor("K001", "Pulpen Kantor", 4000, "Administrasi")
-            );
-
-            toko.tambahAlatTulis(
-                new AlatTulisKantor("K002", "Map Folder", 7000, "Arsip")
-            );
-
-            toko.tambahAlatTulis(
-                new AlatTulisGambar("G001", "Pensil Warna", 15000, "Mewarnai")
-            );
-
-            toko.tambahAnggota(new Anggota("A001", "Andi"));
-            toko.tambahAnggota(new Anggota("A002", "Siti"));
-            toko.tambahAnggota(new Anggota("A003", "Budi"));
-
-            toko.simpanDataKeFile();
+        } catch (IOException | ClassNotFoundException e) {
+            System.out.println("Gagal memuat data: " + e.getMessage());
         }
+    }
 
+    private static void isiDataAwal() {
+        toko.tambahAlatTulis(
+                new AlatTulisSekolah("S001", "Pensil", 3000, "SD"));
+        toko.tambahAlatTulis(
+                new AlatTulisSekolah("S002", "Buku Tulis", 5000, "SMP"));
+        toko.tambahAlatTulis(
+                new AlatTulisKantor("K001", "Pulpen Kantor", 4000, "Administrasi"));
+        toko.tambahAlatTulis(
+                new AlatTulisKantor("K002", "Map Folder", 7000, "Arsip"));
+        toko.tambahAlatTulis(
+                new AlatTulisGambar("G001", "Pensil Warna", 15000, "Mewarnai"));
+
+        toko.tambahAnggota(new Anggota("A001", "Andi"));
+        toko.tambahAnggota(new Anggota("A002", "Siti"));
+        toko.tambahAnggota(new Anggota("A003", "Budi"));
+    }
+
+    private static void jalankanMenu() {
         int pilihan = -1;
 
         do {
@@ -67,67 +70,80 @@ public class SistemManajemenAlatTulis {
             try {
                 pilihan = input.nextInt();
                 input.nextLine();
-
             } catch (InputMismatchException e) {
                 System.out.println("Input salah! Masukkan angka menu.");
                 input.nextLine();
                 pilihan = -1;
-
-            } finally {
-                System.out.println("Pemeriksaan input menu selesai.");
             }
 
             switch (pilihan) {
                 case 1:
                     toko.tampilkanSemuaAlatTulis();
                     break;
-
                 case 2:
                     menuPencarian();
                     break;
-
                 case 3:
                     prosesInterface();
                     break;
-
                 case 4:
                     prosesPolymorphism();
                     break;
-
                 case 5:
                     menuAnggota();
                     break;
-
                 case 6:
                     menuTransaksi();
                     break;
-
                 case 7:
                     toko.tampilkanRuangPenyimpanan();
                     break;
-
                 case 8:
-                    toko.simpanDataKeFile();
+                    simpanData();
                     break;
-
                 case 9:
-                    toko.muatDataDariFile();
+                    muatData();
                     break;
-
                 case 10:
-                    toko.bacaLogTransaksi();
+                    bacaLog();
                     break;
-
                 case 0:
-                    toko.simpanDataKeFile();
+                    simpanData();
                     System.out.println("Program selesai.");
                     break;
-
                 default:
                     System.out.println("Pilihan tidak tersedia.");
             }
 
         } while (pilihan != 0);
+    }
+
+    private static void simpanData() {
+        try {
+            toko.simpanDataKeFile();
+            System.out.println("Data berhasil disimpan.");
+        } catch (IOException e) {
+            System.out.println("Gagal menyimpan data: " + e.getMessage());
+        }
+    }
+
+    private static void muatData() {
+        try {
+            boolean berhasil = toko.muatDataDariFile();
+            System.out.println(berhasil
+                    ? "Data berhasil dimuat."
+                    : "Belum ada data tersimpan.");
+        } catch (IOException | ClassNotFoundException e) {
+            System.out.println("Gagal memuat data: " + e.getMessage());
+        }
+    }
+
+    private static void bacaLog() {
+        try {
+            toko.bacaLogTransaksi();
+        } catch (IOException e) {
+            System.out.println("Gagal membaca log: " + e.getMessage());
+        }
     }
 
     private static void menuPencarian() {
@@ -136,15 +152,11 @@ public class SistemManajemenAlatTulis {
             String kode = input.nextLine();
 
             AlatTulis hasil = toko.cariAlatTulis(kode);
-
             System.out.println("Data ditemukan:");
             hasil.tampilkanInfo();
 
         } catch (AlatTulisTidakDitemukanException e) {
             System.out.println("Kesalahan pencarian: " + e.getMessage());
-
-        } finally {
-            System.out.println("Proses pencarian selesai.");
         }
     }
 
@@ -197,27 +209,16 @@ public class SistemManajemenAlatTulis {
                         System.out.print("Masukkan nama anggota: ");
                         String nama = input.nextLine().trim();
 
-                        if (kode.isEmpty() || nama.isEmpty()) {
-                            throw new IllegalArgumentException(
-                                "Kode dan nama tidak boleh kosong!"
-                            );
-                        }
-
-                        if (toko.cariAnggota(kode) != null) {
-                            System.out.println("Kode anggota sudah digunakan.");
-                        } else {
-                            toko.tambahAnggota(new Anggota(kode, nama));
-                        }
+                        toko.tambahAnggota(new Anggota(kode, nama));
+                        System.out.println("Anggota berhasil ditambahkan.");
                         break;
 
                     case 2:
                         System.out.print("Masukkan kode anggota: ");
-                        String cariKode = input.nextLine().trim();
-
-                        Anggota anggota = toko.cariAnggota(cariKode);
+                        Anggota anggota = toko.cariAnggota(
+                                input.nextLine().trim());
 
                         if (anggota != null) {
-                            System.out.println("Data anggota ditemukan:");
                             anggota.tampilkanInformasi();
                         } else {
                             System.out.println("Anggota tidak ditemukan.");
@@ -238,12 +239,8 @@ public class SistemManajemenAlatTulis {
 
             } catch (NumberFormatException e) {
                 System.out.println("Input harus berupa angka!");
-
             } catch (IllegalArgumentException e) {
                 System.out.println("Kesalahan: " + e.getMessage());
-
-            } finally {
-                System.out.println("Pemeriksaan menu anggota selesai.");
             }
 
         } while (pilihanAnggota != 0);
@@ -267,14 +264,10 @@ public class SistemManajemenAlatTulis {
             String kodeAlat = input.nextLine().trim();
 
             AlatTulis alat = toko.cariAlatTulis(kodeAlat);
-
             transaksi.prosesPeminjaman(anggota, alat);
 
         } catch (AlatTulisTidakDitemukanException e) {
             System.out.println("Transaksi gagal: " + e.getMessage());
-
-        } finally {
-            System.out.println("Proses transaksi selesai.");
         }
     }
 }

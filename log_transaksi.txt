@@ -22,3 +22,9 @@ Kode Alat    : S001
 Nama Alat    : Pensil
 Status       : Berhasil
 -------------------------------
+Nama Anggota : Budi
+ID Anggota   : A003
+Kode Alat    : S001
+Nama Alat    : Pensil
+Status       : Berhasil
+-------------------------------

@@ -1,5 +1,6 @@
 package com.mycompany.sistemmanajemenalattulis;
 
+import com.mycompany.sistemmanajemenalattulis.view.LoginView;
 import javafx.application.Application;
 import javafx.stage.Stage;
 

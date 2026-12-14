@@ -1,6 +1,8 @@
 
-package com.mycompany.sistemmanajemenalattulis;
+package com.mycompany.sistemmanajemenalattulis.model;
 
+import com.mycompany.sistemmanajemenalattulis.model.Anggota;
+import com.mycompany.sistemmanajemenalattulis.model.AlatTulis;
 import java.io.FileWriter;
 import java.io.IOException;
 

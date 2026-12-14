@@ -1,5 +1,5 @@
 
-package com.mycompany.sistemmanajemenalattulis;
+package com.mycompany.sistemmanajemenalattulis.model;
 
 import java.io.Serializable;
 

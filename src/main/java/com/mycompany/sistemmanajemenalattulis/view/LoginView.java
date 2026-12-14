@@ -1,5 +1,5 @@
 
-package com.mycompany.sistemmanajemenalattulis;
+package com.mycompany.sistemmanajemenalattulis.view;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;

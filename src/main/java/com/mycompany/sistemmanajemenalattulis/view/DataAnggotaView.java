@@ -1,6 +1,9 @@
 
-package com.mycompany.sistemmanajemenalattulis;
+package com.mycompany.sistemmanajemenalattulis.view;
 
+import com.mycompany.sistemmanajemenalattulis.model.DataAplikasi;
+import com.mycompany.sistemmanajemenalattulis.view.DashboardView;
+import com.mycompany.sistemmanajemenalattulis.model.Anggota;
 import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -12,45 +15,37 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
-public class DataAlatTulisView {
+public class DataAnggotaView {
 
     public void tampilkan(Stage stage) {
-        Label judul = new Label("DATA ALAT TULIS");
+        Label judul = new Label("DATA ANGGOTA");
         judul.setStyle("-fx-font-size: 23px; -fx-font-weight: bold; -fx-text-fill: #AD5682;");
 
-        Label jumlahBarang = new Label();
-        jumlahBarang.setStyle("-fx-font-size: 14px; -fx-text-fill: #777777;");
+        var daftar = DataAplikasi.getToko().getDaftarAnggota();
+
+        Label jumlahAnggota = new Label("Total Anggota: " + daftar.size());
 
         TextField pencarian = new TextField();
-        pencarian.setPromptText("Cari berdasarkan kode atau nama barang...");
+        pencarian.setPromptText("Cari berdasarkan ID atau nama anggota...");
         pencarian.setMaxWidth(350);
 
-        TableView<AlatTulis> tabel = new TableView<>();
+        TableView<Anggota> tabel = new TableView<>();
 
-        TableColumn<AlatTulis, String> kolomKode =
-                new TableColumn<>("Kode");
-        kolomKode.setCellValueFactory(
-                new PropertyValueFactory<>("kode"));
+        TableColumn<Anggota, String> kolomID =
+                new TableColumn<>("ID Anggota");
+        kolomID.setCellValueFactory(
+                new PropertyValueFactory<>("idAnggota"));
 
-        TableColumn<AlatTulis, String> kolomNama =
-                new TableColumn<>("Nama Barang");
+        TableColumn<Anggota, String> kolomNama =
+                new TableColumn<>("Nama Anggota");
         kolomNama.setCellValueFactory(
-                new PropertyValueFactory<>("nama"));
+                new PropertyValueFactory<>("namaAnggota"));
 
-        TableColumn<AlatTulis, Double> kolomHarga =
-                new TableColumn<>("Harga");
-        kolomHarga.setCellValueFactory(
-                new PropertyValueFactory<>("harga"));
-
-        tabel.getColumns().addAll(kolomKode, kolomNama, kolomHarga);
+        tabel.getColumns().addAll(kolomID, kolomNama);
         tabel.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
-
-        var daftar = DataAplikasi.getToko().getDaftarAlatTulis();
-        jumlahBarang.setText("Total Barang: " + daftar.size());
         tabel.setItems(FXCollections.observableArrayList(daftar));
 
         pencarian.textProperty().addListener((observable, lama, baru) -> {
@@ -58,9 +53,9 @@ public class DataAlatTulisView {
 
             tabel.setItems(FXCollections.observableArrayList(
                     daftar.stream()
-                            .filter(alat ->
-                                    alat.getKode().toLowerCase().contains(kata)
-                                    || alat.getNama().toLowerCase().contains(kata))
+                            .filter(anggota ->
+                                    anggota.getIdAnggota().toLowerCase().contains(kata)
+                                    || anggota.getNamaAnggota().toLowerCase().contains(kata))
                             .toList()
             ));
         });
@@ -69,11 +64,11 @@ public class DataAlatTulisView {
         kembali.setOnAction(event ->
                 new DashboardView().tampilkan(stage));
 
-        VBox bagianAtas = new VBox(12, judul, jumlahBarang, pencarian);
+        VBox bagianAtas = new VBox(12, judul, jumlahAnggota, pencarian);
         bagianAtas.setAlignment(Pos.CENTER);
         bagianAtas.setPadding(new Insets(25));
 
-        HBox bagianBawah = new HBox(kembali);
+        VBox bagianBawah = new VBox(kembali);
         bagianBawah.setAlignment(Pos.CENTER);
         bagianBawah.setPadding(new Insets(20));
 
@@ -86,7 +81,7 @@ public class DataAlatTulisView {
 
         Scene scene = new Scene(layout, 800, 550);
 
-        stage.setTitle("Data Alat Tulis");
+        stage.setTitle("Data Anggota");
         stage.setScene(scene);
         stage.show();
     }

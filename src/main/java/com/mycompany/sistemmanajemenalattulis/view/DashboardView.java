@@ -1,10 +1,12 @@
 
-package com.mycompany.sistemmanajemenalattulis;
+package com.mycompany.sistemmanajemenalattulis.view;
 
+import com.mycompany.sistemmanajemenalattulis.model.DataAplikasi;
+import com.mycompany.sistemmanajemenalattulis.controller.FormAlatTulisController;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.Scene;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -38,10 +40,8 @@ public class DashboardView {
         for (Button button : tombol) {
             button.setPrefSize(220, 65);
             button.setStyle("-fx-background-color: #E8A6C5; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 10;");
-
             button.setOnMouseEntered(event ->
                 button.setStyle("-fx-background-color: #C8759D; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 10;"));
-
             button.setOnMouseExited(event ->
                 button.setStyle("-fx-background-color: #E8A6C5; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 10;"));
         }
@@ -49,28 +49,7 @@ public class DashboardView {
         dataBarang.setOnAction(event ->
             new DataAlatTulisView().tampilkan(stage));
 
-        tambahBarang.setOnAction(event -> {
-            try {
-                FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/fxml/FormAlatTulis.fxml")
-                );
-
-                Parent root = loader.load();
-
-                stage.setScene(new Scene(root));
-                stage.setTitle("Form Input Alat Tulis");
-                stage.show();
-
-            } catch (IOException | RuntimeException e) {
-                e.printStackTrace();
-
-                Alert alert = new Alert(Alert.AlertType.ERROR);
-                alert.setTitle("Kesalahan");
-                alert.setHeaderText("Form tidak dapat dibuka");
-                alert.setContentText("Periksa lokasi file FormAlatTulis.fxml.");
-                alert.showAndWait();
-            }
-        });
+        tambahBarang.setOnAction(event -> bukaFormAlatTulis(stage));
 
         anggota.setOnAction(event ->
             new DataAnggotaView().tampilkan(stage));
@@ -112,10 +91,33 @@ public class DashboardView {
         layout.setBottom(bagianBawah);
         layout.setStyle("-fx-background-color: #FFF0F6;");
 
-        Scene scene = new Scene(layout, 800, 650);
-
         stage.setTitle("Dashboard - Sistem Manajemen Alat Tulis");
-        stage.setScene(scene);
+        stage.setScene(new Scene(layout, 800, 650));
         stage.show();
+    }
+
+    private void bukaFormAlatTulis(Stage stage) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/fxml/FormAlatTulis.fxml"));
+
+            Parent root = loader.load();
+
+            FormAlatTulisController controller = loader.getController();
+            controller.setToko(DataAplikasi.getToko());
+
+            stage.setTitle("Form Input Alat Tulis");
+            stage.setScene(new Scene(root));
+            stage.show();
+
+        } catch (IOException | RuntimeException e) {
+            e.printStackTrace();
+
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Kesalahan");
+            alert.setHeaderText("Form tidak dapat dibuka");
+            alert.setContentText(e.getMessage());
+            alert.showAndWait();
+        }
     }
 }

@@ -1,5 +1,9 @@
 
-package com.mycompany.sistemmanajemenalattulis;
+package com.mycompany.sistemmanajemenalattulis.model;
+
+import com.mycompany.sistemmanajemenalattulis.model.DapatDinilai;
+import com.mycompany.sistemmanajemenalattulis.model.DapatDipinjam;
+import com.mycompany.sistemmanajemenalattulis.model.AlatTulis;
 
 public class AlatTulisSekolah extends AlatTulis
         implements DapatDipinjam, DapatDinilai {

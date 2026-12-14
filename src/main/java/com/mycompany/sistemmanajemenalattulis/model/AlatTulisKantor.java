@@ -1,5 +1,7 @@
 
-package com.mycompany.sistemmanajemenalattulis;
+package com.mycompany.sistemmanajemenalattulis.model;
+
+import com.mycompany.sistemmanajemenalattulis.model.AlatTulis;
 
 public class AlatTulisKantor extends AlatTulis
         implements DapatDinilai {

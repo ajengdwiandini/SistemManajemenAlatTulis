@@ -1,6 +1,7 @@
 
-package com.mycompany.sistemmanajemenalattulis;
+package com.mycompany.sistemmanajemenalattulis.view;
 
+import com.mycompany.sistemmanajemenalattulis.view.DashboardView;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
